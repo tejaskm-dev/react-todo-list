@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 
-const STORAGE_KEY = 'tejaskm-react-todo-v1';
+const STORAGE_KEY = 'tejaskm-paper-todo-v2';
 
 const DEFAULT_TODOS = [
-  { id: '1', title: 'Review React hooks and component state', completed: true, priority: 'medium' },
-  { id: '2', title: 'Build responsive To-Do List with localStorage', completed: false, priority: 'high' },
-  { id: '3', title: 'Deploy production build to GitHub Pages', completed: false, priority: 'low' },
+  { id: '1', title: 'Finish OS lab record before Friday 9 AM', completed: false, priority: 'high' },
+  { id: '2', title: 'Practice 3 graph traversal problems', completed: true, priority: 'medium' },
+  { id: '3', title: 'Recharge Kochi1 Metro card at Aluva station', completed: false, priority: 'low' },
+  { id: '4', title: 'Clean up mobile spacing on portfolio footer', completed: false, priority: 'medium' },
 ];
 
 export default function App() {
@@ -41,6 +42,12 @@ export default function App() {
     return todos;
   }, [todos, filter]);
 
+  const todayLabel = new Date().toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short',
+  });
+
   function handleAdd(e) {
     e.preventDefault();
     const title = input.trim();
@@ -67,95 +74,95 @@ export default function App() {
 
   function saveEdit(id) {
     const next = editingText.trim();
-    if (!next) {
-      deleteTodo(id);
-    } else {
-      setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, title: next } : t)));
-    }
+    if (!next) deleteTodo(id);
+    else setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, title: next } : t)));
     setEditingId(null);
     setEditingText('');
   }
 
-  function clearCompleted() {
-    setTodos((prev) => prev.filter((t) => !t.completed));
-  }
-
   return (
-    <main className="app-shell">
-      <section className="todo-card">
-        <header className="todo-header">
+    <main className="desk">
+      <section className="paper-sheet">
+        <header className="sheet-header">
           <div>
-            <h1>To-Do List</h1>
-            <p className="subtitle">
-              {stats.active} remaining · {stats.done} of {stats.total} completed
-            </p>
+            <p className="date-label">{todayLabel}</p>
+            <h1>Today</h1>
           </div>
-          {stats.done > 0 && (
-            <button type="button" className="ghost-btn" onClick={clearCompleted}>
-              Clear completed
-            </button>
-          )}
+          <div className="counter-chip">
+            <span>{stats.done}/{stats.total} done</span>
+          </div>
         </header>
 
-        <form className="add-form" onSubmit={handleAdd}>
+        <form className="composer" onSubmit={handleAdd}>
           <input
             type="text"
             className="task-input"
-            placeholder="Add a new task..."
+            placeholder="Write a task and press Enter..."
             aria-label="New task"
             value={input}
             onChange={(e) => setInput(e.target.value)}
           />
           <select
-            className="priority-select"
-            aria-label="Task priority"
+            className="prio-select"
+            aria-label="Priority"
             value={priority}
             onChange={(e) => setPriority(e.target.value)}
           >
-            <option value="high">High</option>
-            <option value="medium">Medium</option>
-            <option value="low">Low</option>
+            <option value="high">P1 · High</option>
+            <option value="medium">P2 · Normal</option>
+            <option value="low">P3 · Low</option>
           </select>
-          <button type="submit" className="primary-btn">
-            Add
-          </button>
+          <button type="submit" className="add-btn">Add</button>
         </form>
 
-        <div className="filter-bar" role="tablist" aria-label="Filter tasks">
-          {['all', 'active', 'completed'].map((tab) => (
+        <div className="tabs-row">
+          <div className="tabs" role="tablist" aria-label="Filter tasks">
+            {[
+              ['all', `All (${stats.total})`],
+              ['active', `Open (${stats.active})`],
+              ['completed', `Done (${stats.done})`],
+            ].map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={filter === key}
+                className={`tab ${filter === key ? 'is-active' : ''}`}
+                onClick={() => setFilter(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {stats.done > 0 && (
             <button
-              key={tab}
               type="button"
-              role="tab"
-              aria-selected={filter === tab}
-              className={`filter-btn ${filter === tab ? 'is-active' : ''}`}
-              onClick={() => setFilter(tab)}
+              className="clear-link"
+              onClick={() => setTodos((prev) => prev.filter((t) => !t.completed))}
             >
-              {tab[0].toUpperCase() + tab.slice(1)}
+              Clear completed
             </button>
-          ))}
+          )}
         </div>
 
         {visibleTodos.length === 0 ? (
-          <div className="empty-state">
-            <p>No tasks in this view. Add one above to get started.</p>
-          </div>
+          <p className="empty-note">Nothing left on this list.</p>
         ) : (
-          <ul className="todo-list">
+          <ul className="task-list">
             {visibleTodos.map((todo) => (
-              <li key={todo.id} className={`todo-item ${todo.completed ? 'is-done' : ''}`}>
-                <label className="todo-check">
-                  <input
-                    type="checkbox"
-                    checked={todo.completed}
-                    onChange={() => toggleTodo(todo.id)}
-                  />
-                  <span className="checkmark" aria-hidden="true" />
-                </label>
+              <li key={todo.id} className={`task-row ${todo.completed ? 'is-done' : ''}`}>
+                <input
+                  type="checkbox"
+                  className={`check-circle prio-${todo.priority}`}
+                  checked={todo.completed}
+                  onChange={() => toggleTodo(todo.id)}
+                  aria-label={`Mark "${todo.title}" as ${todo.completed ? 'incomplete' : 'complete'}`}
+                />
 
                 {editingId === todo.id ? (
                   <form
-                    className="edit-form"
+                    className="edit-wrap"
                     onSubmit={(e) => {
                       e.preventDefault();
                       saveEdit(todo.id);
@@ -163,7 +170,7 @@ export default function App() {
                   >
                     <input
                       type="text"
-                      className="edit-input"
+                      className="edit-field"
                       value={editingText}
                       autoFocus
                       onChange={(e) => setEditingText(e.target.value)}
@@ -171,28 +178,18 @@ export default function App() {
                     />
                   </form>
                 ) : (
-                  <span className="todo-title" onDoubleClick={() => startEdit(todo)}>
+                  <span className="task-text" onDoubleClick={() => startEdit(todo)}>
                     {todo.title}
                   </span>
                 )}
 
-                <span className={`badge badge-${todo.priority}`}>{todo.priority}</span>
+                <span className={`prio-dot dot-${todo.priority}`} title={`${todo.priority} priority`} />
 
-                <div className="item-actions">
-                  <button
-                    type="button"
-                    className="action-btn"
-                    onClick={() => startEdit(todo)}
-                    aria-label={`Edit ${todo.title}`}
-                  >
+                <div className="row-actions">
+                  <button type="button" className="text-btn" onClick={() => startEdit(todo)}>
                     Edit
                   </button>
-                  <button
-                    type="button"
-                    className="action-btn danger"
-                    onClick={() => deleteTodo(todo.id)}
-                    aria-label={`Delete ${todo.title}`}
-                  >
+                  <button type="button" className="text-btn remove" onClick={() => deleteTodo(todo.id)}>
                     Delete
                   </button>
                 </div>
