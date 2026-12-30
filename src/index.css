@@ -1,0 +1,254 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #0b0f19;
+  color: #f3f4f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 640px;
+}
+
+.todo-card {
+  background-color: #131a29;
+  border: 1px solid #243047;
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+}
+
+.todo-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.85rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: #9ca3af;
+  font-size: 0.92rem;
+}
+
+.add-form {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.task-input,
+.priority-select,
+.edit-input {
+  background-color: #0b0f19;
+  border: 1px solid #2c3a57;
+  border-radius: 10px;
+  color: #f9fafb;
+  font-size: 0.96rem;
+  padding: 0.7rem 0.9rem;
+}
+
+.task-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-input:focus,
+.priority-select:focus,
+.edit-input:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 1px;
+}
+
+.primary-btn,
+.ghost-btn,
+.filter-btn,
+.action-btn {
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.primary-btn {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.95rem;
+}
+
+.primary-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.ghost-btn {
+  background-color: #1f293d;
+  color: #d1d5db;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+.ghost-btn:hover {
+  background-color: #2b3854;
+  color: #ffffff;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.filter-btn {
+  background-color: transparent;
+  color: #9ca3af;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.88rem;
+  border: 1px solid transparent;
+}
+
+.filter-btn:hover {
+  color: #ffffff;
+  background-color: #1a2336;
+}
+
+.filter-btn.is-active {
+  background-color: #1e3a8a;
+  color: #dbeafe;
+  border-color: #3b82f6;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #192235;
+  border: 1px solid #263450;
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+}
+
+.todo-item.is-done .todo-title {
+  text-decoration: line-through;
+  color: #7c879b;
+}
+
+.todo-check {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.todo-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.todo-title {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+  font-size: 0.98rem;
+}
+
+.edit-form {
+  flex: 1;
+  display: flex;
+}
+
+.edit-input {
+  width: 100%;
+  padding: 0.4rem 0.65rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.badge-high {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+.badge-medium {
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+}
+
+.badge-low {
+  background-color: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+}
+
+.item-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.action-btn {
+  background-color: #222e47;
+  color: #d1d5db;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.action-btn:hover {
+  background-color: #2f3f61;
+  color: #ffffff;
+}
+
+.action-btn.danger:hover {
+  background-color: #991b1b;
+  color: #fee2e2;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #9ca3af;
+  border: 1px dashed #2c3a57;
+  border-radius: 12px;
+}
+
+@media (max-width: 540px) {
+  .add-form {
+    flex-wrap: wrap;
+  }
+
+  .todo-item {
+    flex-wrap: wrap;
+  }
+}
